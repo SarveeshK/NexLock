@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', system-ui, sans-serif;
+    background-color: #F5F5F7;
+    color: #1D1D1F;
+  }
+  html.dark body {
+    background-color: #000;
+    color: #fff;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #D1D1D6; border-radius: 9999px; }
+  html.dark ::-webkit-scrollbar-thumb { background: #3A3A3C; }
+}
+
+@layer components {
+
+  /* ── Cards ─────────────────────────────────────── */
+  .apple-card {
+    background: #fff;
+    border: 1px solid rgba(229,229,234,0.8);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.04);
+  }
+  .dark .apple-card {
+    background: #1C1C1E;
+    border-color: rgba(255,255,255,0.06);
+  }
+  .apple-card-lg {
+    background: #fff;
+    border: 1px solid rgba(229,229,234,0.8);
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .dark .apple-card-lg {
+    background: #1C1C1E;
+    border-color: rgba(255,255,255,0.06);
+  }
+  /* Alias */
+  .glass-card { @apply apple-card; }
+
+  /* ── Apple Nav ─────────────────────────────────── */
+  .apple-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(229,229,234,0.6);
+  }
+  .dark .apple-nav {
+    background: rgba(28,28,30,0.82);
+    border-bottom-color: rgba(255,255,255,0.06);
+  }
+
+  /* ── Buttons ─────────────────────────────────── */
+  .btn-apple-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #0071E3;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.2px;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s;
+    box-shadow: 0 4px 12px rgba(0,113,227,0.3);
+  }
+  .btn-apple-primary:hover { background: #0077ED; }
+  .btn-apple-primary:active { opacity: 0.8; }
+  .btn-apple-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-apple-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #E8F1FB;
+    color: #0071E3;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.2px;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s;
+  }
+  .dark .btn-apple-secondary { background: rgba(0,113,227,0.12); }
+  .btn-apple-secondary:hover { background: #d0e6f9; }
+  .dark .btn-apple-secondary:hover { background: rgba(0,113,227,0.22); }
+  .btn-apple-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-apple-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 10px;
+    color: #6E6E73;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-apple-ghost:hover { background: #F2F2F7; }
+  .dark .btn-apple-ghost:hover { background: #2C2C2E; }
+  /* Aliases used in old pages */
+  .btn-primary { @apply btn-apple-primary; }
+  .btn-secondary { @apply btn-apple-secondary; }
+
+  /* ── Input ─────────────────────────────────────── */
+  .input-apple {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #F2F2F7;
+    border: 1.5px solid transparent;
+    color: #1D1D1F;
+    font-size: 15px;
+    outline: none;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .dark .input-apple { background: #2C2C2E; color: #fff; }
+  .input-apple::placeholder { color: #AEAEB2; }
+  .dark .input-apple::placeholder { color: #636366; }
+  .input-apple:focus {
+    background: #fff;
+    border-color: #0071E3;
+    box-shadow: 0 0 0 4px rgba(0,113,227,0.1);
+  }
+  .dark .input-apple:focus { background: #3A3A3C; }
+  /* Alias */
+  .input-field { @apply input-apple; }
+
+  /* ── Badges ─────────────────────────────────────── */
+  .badge-apple-green {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 500;
+    background: #E8F8EC; color: #34C759;
+  }
+  .dark .badge-apple-green { background: rgba(52,199,89,0.12); }
+
+  .badge-apple-red {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 500;
+    background: #FFECEB; color: #FF3B30;
+  }
+  .dark .badge-apple-red { background: rgba(255,59,48,0.12); }
+
+  .badge-apple-orange {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 500;
+    background: #FFF3E0; color: #FF9500;
+  }
+  .dark .badge-apple-orange { background: rgba(255,149,0,0.12); }
+
+  .badge-apple-blue {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 500;
+    background: #E8F1FB; color: #0071E3;
+  }
+  .dark .badge-apple-blue { background: rgba(0,113,227,0.12); }
+
+  .badge-apple-gray {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 500;
+    background: #E5E5EA; color: #6E6E73;
+  }
+  .dark .badge-apple-gray { background: #3A3A3C; color: #98989F; }
+}
