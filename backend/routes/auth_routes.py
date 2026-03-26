@@ -16,19 +16,19 @@ def register():
     if not username:
         return jsonify({"msg": "Username is required"}), 400
 
-    if User.query.filter_by(username=username).first():
-        return jsonify({"msg": "User already exists"}), 400
+    # Upsert: create if not exists, otherwise update credentials
+    user = User.query.filter_by(username=username).first()
+    if not user:
+        user = User(username=username)
+        db.session.add(user)
 
-    new_user = User(username=username)
     if pin:
-        new_user.set_pin(pin)
+        user.set_pin(pin)
     if pattern:
-        new_user.set_pattern(pattern)
+        user.set_pattern(pattern)
 
-    db.session.add(new_user)
     db.session.commit()
-
-    return jsonify({"msg": "User created successfully"}), 201
+    return jsonify({"msg": "Credentials saved successfully"}), 200
 
 @auth_bp.route('/login/pin', methods=['POST'])
 def login_pin():
